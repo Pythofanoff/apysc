@@ -43,7 +43,7 @@ Or use Git Bash: `git clone https://github.com/Pythofanoff/AutoPySC`
 
 1. Extract the ZIP archive and open the folder.
 2. In the terminal, run: **`cd AutoPySC`**.
-3. In the terminal, run **`python -m pip install -e .`** (the period after `-e` is required), or use **`.\build.bat`**.
+3. In the terminal, run **`python -m pip install -e .`** (the period after `-e` is required), or use **`.\install.bat`**.
 4. After installation succeeds, you should see:
    `Successfully installed apysc-%version%` — where `%version%` is the current version.
 
