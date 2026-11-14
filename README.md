@@ -16,8 +16,10 @@ Perhaps one day this small script will grow into something bigger.`
 3) It helps you manage your project by clearing its cache or deleting the project.
 
 ## Who is this tool for
+
 - Developers of small projects and indie studios;
 - Teams working on medium-sized and large projects, including teams at companies; <br>
+
 Future goal: To build a universal tool for developers working with different technology stacks—one that speeds up development while helping maintain high software quality.
 
 >[!Warning]

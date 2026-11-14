@@ -55,12 +55,14 @@ To check, run:
 
 # Using the library
 
-1. **`cd path/to/MyProject`** — Use this command to navigate to the folder where you want to create your project. Create the folder first if it does not exist. Replace **`path/to/MyProject`** with the path to your project folder. <br>
-2. **`apysc`** — Opens the TUI tool (a graphical interface in the terminal). <br>
-3. **`apysc open`** — Opens the main configuration file. [Learn more](#configuration-file-details) <br>
-4. **`apysc build`** — Creates the project structure according to the configuration. <br>
-5. **`apysc clear-cache`** — Deletes the project’s cache files and folders. <br>
-6. **`apysc delete-project`** — Deletes the project’s files and folders.
+1. **`cd path/to/MyProject`** — Use this command to navigate to the folder where you want to create your project. Create the folder first if it does not exist. Replace **`path/to/MyProject`** with the path to your project folder; <br>
+2. **`apysc`** — Opens the TUI tool (a graphical interface in the terminal); <br>
+3. **`apysc open`** — Opens the main configuration file [Learn more](#configuration-file-details);<br>
+4. **`apysc build`** — Creates the project structure according to the configuration; <br>
+5. **`apysc clear-cache`** — Deletes the project’s cache files and folders; <br>
+6. **`apysc delete-project`** — Deletes the project’s files and folders; <br>
+7. **`apysc check-up`** - Check-up files and folders existence check; <br>
+8. **`apysc init`** - Init files (license, gitignore, ...). <br> 
 
 # Completion report
 
@@ -107,7 +109,8 @@ REPOSITORY: str = f'https://github.com/{AUTHOR}/{NAME_OF_PROJECT}' # DEFAULT = f
 LANGUAGE: str = 'py' # DEFAULT = 'py'
 VENV: str = 'pyvenv' # DEFAULT = 'pyvenv'; 'poetry', 'none'
 ARCHITECTURE: str = 'minimal' # DEFAULT = 'minimal'; 'lib', 'desktop', 'full'
-INIT_GIT: bool = True # DEFAULT = 'True'; False
+INIT_GIT: bool = True # DEFAULT = 'True'; False (0)
+INIT_GIT_IGNORE: bool = True # DEFAULT = 'True'; False (0)
 
 # SPECIFIC
 REPLACE_EXISTS_FILE: bool = False # DEFAULT = False (0); True (1)
@@ -154,7 +157,8 @@ THEME_CHOOSE: str = 'basic' # DEFAULT = 'basic'; 'bloody', 'night'
 | desktop | Structure for desktop application development |
 | minimal | Minimal structure for a simple project |
 
-**`INIT_GIT = True`** - Initialization git if `INIT_GIT = TRUE`. 
+**`INIT_GIT = True`** - Initialization git if `INIT_GIT = TRUE`.
+**`INIT_GIT_IGNORE`** - Initialization .gitignore if `INIT_GIT_IGNORE = True` 
 
 ## Settings best left unchanged
 
@@ -204,11 +208,13 @@ or: <br>
 # Использование библиотеки
 
 1) **`cd path/to/MyProject`** - С помощью команды перейдите в папку с вашим проектом, где он будет разворачиваться (если папки нету, нужно создать) где **"path/to/MyProject"** - подставить путь до папки проекта; <br>
-4) **`apysc`** - Открывает TUI-инструмент (GUI интерфейс в терминале). <br>
-2) **`apysc open`** - Открывает общий файл конфигурации; [Подробнее] <br>(#подробнее-о-файле-конфигурации) <br>
+4) **`apysc`** - Открывает TUI-инструмент (GUI интерфейс в терминале); <br>
+2) **`apysc open`** - Открывает общий файл конфигурации; [Подробнее](#подробнее-о-файле-конфигурации) <br>
 3) **`apysc build`** - Создаёт структуру проекту по заданной конфигурации; <br>
-4) **`apysc clear-cache`** - Удаляет файлы/папки кеша проекта. <br>
-5) **`apysc delete-project`** - Удаляет файлы и папки проекта.
+4) **`apysc clear-cache`** - Удаляет файлы/папки кеша проекта; <br>
+5) **`apysc delete-project`** - Удаляет файлы и папки проекта; <br>
+6) **`apysc check-up`** - Проверка на существование важных файлов; <br>
+7) **`apysc init`** - Инициализация файлов (license, gitignore, ...). <br> 
 
 # Отчёт о законченной работе
 
@@ -255,7 +261,8 @@ REPOSITORY: str = f'https://github.com/{AUTHOR}/{NAME_OF_PROJECT}' # DEFAULT = f
 LANGUAGE: str = 'py' # DEFAULT = 'py'
 VENV: str = 'pyvenv' # DEFAULT = 'pyvenv'; 'poetry', 'none'
 ARCHITECTURE: str = 'minimal' # DEFAULT = 'minimal'; 'lib', 'desktop', 'full'
-INIT_GIT: bool = True # DEFAULT = 'True'; False
+INIT_GIT: bool = True # DEFAULT = 'True'; False (0)
+INIT_GIT_IGNORE: bool = True # DEFAULT = 'True'; False (0)
 
 # SPECIFIC
 REPLACE_EXISTS_FILE: bool = False # DEFAULT = False (0); True (1) 
@@ -302,6 +309,7 @@ THEME_CHOOSE: str = 'basic' # DEFAULT = 'basic'; 'bloody', 'night'
 |minimal                   |Минимальная структура под простой проект|
 
 **`INIT_GIT = True`** - Указывает инициализировать git или нет. При `INIT_GIT = TRUE` будет инициализрован.
+**`INIT_GIT_IGNORE`** - Инициализировать .gitignore при `INIT_GIT_IGNORE = True`
 
 ## Настройки которые лучше не менять
 

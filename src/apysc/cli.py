@@ -197,7 +197,7 @@ def check_up(full, fix):
         checker(path='pyproject.toml')
         checker_folders(name='.git')
 
-@cli.command(help='Open file config')
+@cli.command(help='Print project tree')
 def tree():
     files = [start_path.iterdir()]
     print(files)
