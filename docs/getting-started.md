@@ -137,6 +137,7 @@ THEME_CHOOSE: str = 'basic' # DEFAULT = 'basic'; 'bloody', 'night'
 | Apache License Version 2.0 | ApacheLicenseVersion2 |
 | GNU General Public License | GNU                   |
 | Mozilla Public License Version 2.0| MPLVersion2|
+| Eclipse Public License - v 2.0| EPLVersion2|
 
 **`EMAIL = 'youremail@example.com'`** — Enter an email address to be added to `pyproject.toml` as a contact. This lets the community reach out with ideas, solutions, sponsorship offers, and other suggestions.
 
@@ -289,6 +290,7 @@ THEME_CHOOSE: str = 'basic' # DEFAULT = 'basic'; 'bloody', 'night'
 |Apache License Version 2.0|ApacheLicenseVersion2|
 |GNU General Public License|GNU                  |
 | Mozilla Public License Version 2.0| MPLVersion2|
+| Eclipse Public License - v 2.0| EPLVersion2|
 
 **`EMAIL = 'youremail@example.com'`** - В данный параметр можно передать e-mail который будет подставляться в файл `pyproject.toml`, он является контактом, чтобы коммюнити вашего продукта предлагала идеи, решения, спонсорство и предложения, на указанную почту.
 

@@ -45,13 +45,13 @@ class Builder:
             flush=True,
         )
 
-        self.builder_venv()
+        self.build_venv()
         print(f"\r{self.get_time()}{BASE_COLOR}Initialization git... ", end="", flush=True)
-        self.builder_git()
+        self.build_git()
         print(f"{self.get_time()}{BASE_COLOR}Creating {FOLDERS}folders{BASE_COLOR}...")
-        self.builder_folders()
+        self.build_folders()
         print(f"{self.get_time()}{BASE_COLOR}Creating {FILES}files{BASE_COLOR}...")
-        self.builder_files()
+        self.build_files()
 
     def get_time(self):
         current_time = datetime.now().strftime(self.FORMAT_TIME)
@@ -83,7 +83,7 @@ class Builder:
         )
         self.modified += 1   
 
-    def builder_folders(self):
+    def build_folders(self):
         FOLDERS_PATHS = self.cfg[LANGUAGE][ARCHITECTURE]["folders_path"]
         
         for folder_path in FOLDERS_PATHS:
@@ -99,7 +99,7 @@ class Builder:
             os.makedirs(folder_path, exist_ok=True)
             self.creating(color=CREATED, value=folder_path)
 
-    def builder_files(self):
+    def build_files(self):
         FILES_PATHS = self.cfg[LANGUAGE][ARCHITECTURE]["files_path"]
 
         for file_path in FILES_PATHS:
@@ -116,16 +116,7 @@ class Builder:
             if file_path == ".gitignore":
                 path.write_text(GITIGNORE, encoding=self.ENCODING)
             elif file_path == "LICENSE":
-                if not LICENSE.isspace():
-                    if LICENSE.lower() == "mit":
-                        path.write_text(MIT, encoding=self.ENCODING)
-                    elif LICENSE.lower() == "apachelicenseversion2":
-                        path.write_text(ApacheLicenseVersion2, encoding=self.ENCODING)
-                    elif LICENSE.lower() == "gnu":
-                        path.write_text(GNU, encoding=self.ENCODING)
-                    elif LICENSE.lower() == "mpl":
-                        path.write_text(MPLVersion2, encoding=self.ENCODING)
-                else: path.write_text("", encoding=self.ENCODING)
+                self.build_license(path)
             elif file_path == "README.md":
                 if not DESCRIPTION.isspace():
                     open(file_path, "w", encoding=self.ENCODING).write(DESCRIPTION)                             
@@ -139,13 +130,10 @@ class Builder:
 
             if is_file_exists and REPLACE_EXISTS_FILE:  
                 self.editing(color=MODIFIED, value=file_path)
-
             elif not is_file_exists:
                 self.creating(color=CREATED, value=file_path)
 
-        # shutil.copy("", "")
-
-    def builder_git(self):
+    def build_git(self):
         import subprocess
         
         if INIT_GIT:
@@ -154,7 +142,7 @@ class Builder:
         else:
             print(f"{SKIPPED}SKIPPED")
 
-    def builder_venv(self):
+    def build_venv(self):
         if os.path.exists("venv") or not LANGUAGE.startswith("py"):
             print(f'{SKIPPED}SKIPPED')
             return 
@@ -168,6 +156,23 @@ class Builder:
             return 
     
         print(f'{CREATED}CREATED')
+
+    def build_license(self, path: Path):
+        if not LICENSE.isspace():
+            if LICENSE.lower() == "mit":
+                path.write_text(MIT, encoding=self.ENCODING)
+            elif LICENSE.lower() == "apachelicenseversion2":
+                path.write_text(ApacheLicenseVersion2, encoding=self.ENCODING)
+            elif LICENSE.lower() == "gnu":
+                path.write_text(GNU, encoding=self.ENCODING)
+            elif LICENSE.lower() == "mpl":
+                path.write_text(MPLVersion2, encoding=self.ENCODING)
+            elif LICENSE.lower() == 'eplversion2':
+                import importlib
+                pkg = importlib.import_module("apysc")
+                base_dir = Path(pkg.__file__).parent / 'templates' / 'epl-2.0'
+                shutil.copy(base_dir, path)
+        else: path.write_text("", encoding=self.ENCODING)
 
 
 if __name__ == "__main__":

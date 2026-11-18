@@ -57,7 +57,7 @@ MyProject
 
 1) **In terminal**: `pip install apysc` or launch auto-build `install.bat`;
 2) **In terminal**: `cd MyProject`;
-3) **Configure file** `config.py` under the project: `apysc open`;
+3) **Configure the project's config file `config.py`**: `apysc open`;
 4) **In terminal**: `apysc build` or `python -m apysc build`.
 
 ### <OTHER COMMANDS?>
